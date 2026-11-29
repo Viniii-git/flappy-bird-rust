@@ -1,0 +1,46 @@
+name: Build Flappy Rust
+on:
+  push:
+  pull_request:
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flappy-rust-linux
+          path: target/release/flappy-bird-rust
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-bindgen-action@v0.2.0
+        with:
+          version: latest
+      - run: ./scripts/build-web.sh
+      - run: cp web/index.html web/index.html.bak && tar -czf flappy-rust-web.tar.gz web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flappy-rust-web
+          path: flappy-rust-web.tar.gz
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+      - run: cargo install cargo-apk
+      - run: cargo apk build --release
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flappy-rust-android
+          path: target/release/apk/*.apk

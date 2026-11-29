@@ -1,0 +1,16 @@
+[package]
+name = "flappy-bird-rust"
+version = "0.1.0"
+edition = "2021"
+description = "A polished Flappy Bird-style game built in Rust with macroquad for Web, Linux and Android."
+authors = ["Viniii-git"]
+license = "MIT"
+
+[dependencies]
+macroquad = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

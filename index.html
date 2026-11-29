@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Flappy Rust</title>
+  <style>html,body{margin:0;height:100%;background:#73caf2;display:grid;place-items:center;overflow:hidden}canvas{width:min(100vw,480px);height:min(100vh,800px);object-fit:contain;touch-action:none}</style>
+</head>
+<body>
+  <canvas id="glcanvas" tabindex="1"></canvas>
+  <script type="module">
+    // Build with: cargo install wasm-bindgen-cli && ./scripts/build-web.sh
+    import init from './flappy-bird-rust.js';
+    init('./flappy-bird-rust_bg.wasm');
+  </script>
+</body>
+</html>
